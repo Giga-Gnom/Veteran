@@ -1,10 +1,2 @@
-import React from "react";
-import styles from "./stylesUI.module.css";
-
-const ReadMoreButton = () => {
-    return(
-        <button className={styles.readMore}><p>Читать далее</p></button>
-    )
-}
-
-export default ReadMoreButton;
+// DEPRECATED: переехало в @shared/ui/buttons
+export { default } from '@shared/ui/buttons/ReadMoreButton';

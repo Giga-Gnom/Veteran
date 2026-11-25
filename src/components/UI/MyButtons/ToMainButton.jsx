@@ -1,10 +1,2 @@
-import React from "react";
-import styles from "./stylesUI.module.css"
-
-const ToMainButton = ({onClick}) => {
-    return(
-        <button className={styles.ToMainButton} onClick={onClick}></button>
-    )
-}
-
-export default ToMainButton;
+// DEPRECATED: переехало в @shared/ui/buttons
+export { default } from '@shared/ui/buttons/ToMainButton';
