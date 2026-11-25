@@ -1,4 +1,4 @@
-import styles from "./AdminComponents.module.css"
+import styles from "./FileInput.module.css"
 
 export const FileInput = ({onChange, id}) => {
     return(

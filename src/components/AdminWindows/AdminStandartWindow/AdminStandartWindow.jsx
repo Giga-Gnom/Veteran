@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import standartDocumentService from "../../../services/standartDocumentService";
 import styles from "./AdminStandartWindow.module.css"
-import { FileInput } from "../admin_components/FileInput";
+import { FileInput } from '@shared/ui/FileInput';       
 import { ErrorMassage } from "../admin_components/ErrorMassage";
 import { showConfirm } from "../UI/ConfirmModal/ConfirmModel";
 
