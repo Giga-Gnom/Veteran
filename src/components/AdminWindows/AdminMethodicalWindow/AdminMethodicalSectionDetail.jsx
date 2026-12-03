@@ -9,7 +9,7 @@ import methodicalService from "../../../services/methodicalService";
 const TABS = [
     { id: "documents", label: "Документы" },
     { id: "partners",  label: "Партнёры" },
-    { id: "results",   label: "Итоги работы" }
+    { id: "results",   label: "Итоги работы и другое" }
 ];
 
 const AdminMethodicalSectionDetail = ({ section, onBack, onChanged }) => {

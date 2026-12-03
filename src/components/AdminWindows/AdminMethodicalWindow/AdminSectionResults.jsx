@@ -230,7 +230,7 @@ const AdminSectionResults = ({ sectionId, onChanged }) => {
             {error && <ErrorMassage message={error} onClose={clearError}/>}
 
             <div className={common.section_header}>
-                <h3 className={common.section_title}>Итоги работы, результаты</h3>
+                <h3 className={common.section_title}>Итоги работы, результаты, дополнительная информация, фото</h3>
                 
                 <div className={styles.header_actions}>
                     <button className={common.add_btn} onClick={handleOpenAdd}>

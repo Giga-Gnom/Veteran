@@ -1,7 +1,7 @@
 import i1 from "./IA/3   4 слайд. Интервью на ТВ (1).jpg";
 import i2 from "./IA/8 слайд.jpg";
 import i3 from "./IA/IMG_20260318_164409.jpg";
-import i4 from "./PVM/возложение цветов.jpg";
+import i4 from "./PVM/Для методкабинета.jpg";
 import i5 from "./PVM/Увековечение МИТИНГ.jpg";
 import i6 from "./SZV/13.4.26.jpg";
 import i7 from "./SZV/IMG-20250317-WA0013.jpg";

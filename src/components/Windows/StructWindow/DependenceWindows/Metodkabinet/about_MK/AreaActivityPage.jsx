@@ -114,7 +114,7 @@ const AreaActivityPage = () => {
                         to={`/metodkabinet/activity/${id}/results`}
                         className={styles.column_card}
                     >
-                        <span className={styles.card_title}>Итоги работы, результаты</span>
+                        <span className={styles.card_title}>Итоги работы, результаты, дополнительная информация, фото</span>
                         {section.results_count !== undefined && (
                             <span className={styles.card_count}>{section.results_count} записей</span>
                         )}

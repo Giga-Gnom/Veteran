@@ -294,6 +294,12 @@ class DatabaseService {
         ('manuals',         'Пособия, памятки',              3)
     `);
 
+    this.db.exec(`
+        UPDATE methodical_sections
+        SET title = 'Организационная работа'
+        WHERE id=3;
+      `);
+
     console.log('✅ Таблицы созданы успешно');
   }
 
