@@ -8,6 +8,8 @@ import i7 from "./SZV/IMG-20250317-WA0013.jpg";
 import i8 from "./OP/im2.png";
 import i9 from "./OP/image.png";
 import i10 from "./KP/IMG_20261102_104358_994.jpg";
+import i11 from "./L/1.jpg"
+import i12 from "./L/2.jpg"
 
 export const imgsarr = [
     {
@@ -29,5 +31,9 @@ export const imgsarr = [
     {
         id: 5, // ИА
         arr: [i1, i2, i3]
+    },
+    {
+        id: 76,
+        arr: [i11, i12]
     }
 ];
