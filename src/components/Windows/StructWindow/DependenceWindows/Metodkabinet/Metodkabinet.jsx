@@ -107,9 +107,9 @@ const Metodkabinet = () => {
                                 )}
                             </ul>
 
-                            <Link to="/metodkabinet/lectures" className={styles.card_subtitle}>
+                            {/* <Link to="/metodkabinet/lectures" className={styles.card_subtitle}>
                                 2. Взаимодействие с лекторской группой МГСВ
-                            </Link>
+                            </Link> */}
                         </div>
                     </div>
                 </div>

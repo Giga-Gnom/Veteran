@@ -146,42 +146,42 @@ class MethodicalService {
     }
 
     // ========== Лекции ==========
-    async getLectures() {
-        if (!window.electronAPI) return [];
-        return await window.electronAPI.database.execute(
-            `SELECT * FROM methodical_lectures ORDER BY sort_order ASC, created_at DESC`,
-            []
-        );
-    }
+    // async getLectures() {
+    //     if (!window.electronAPI) return [];
+    //     return await window.electronAPI.database.execute(
+    //         `SELECT * FROM methodical_lectures ORDER BY sort_order ASC, created_at DESC`,
+    //         []
+    //     );
+    // }
 
-    async addLecture(data) {
-        if (!window.electronAPI) return null;
-        return await window.electronAPI.database.insert('methodical_lectures', data);
-    }
+    // async addLecture(data) {
+    //     if (!window.electronAPI) return null;
+    //     return await window.electronAPI.database.insert('methodical_lectures', data);
+    // }
 
-    async updateLecture(id, data) {
-        if (!window.electronAPI) return null;
-        const sets = Object.keys(data).map(k => `${k} = ?`).join(', ');
-        return await window.electronAPI.database.execute(
-            `UPDATE methodical_lectures SET ${sets} WHERE id = ?`,
-            [...Object.values(data), id]
-        );
-    }
+    // async updateLecture(id, data) {
+    //     if (!window.electronAPI) return null;
+    //     const sets = Object.keys(data).map(k => `${k} = ?`).join(', ');
+    //     return await window.electronAPI.database.execute(
+    //         `UPDATE methodical_lectures SET ${sets} WHERE id = ?`,
+    //         [...Object.values(data), id]
+    //     );
+    // }
 
-    async deleteLecture(id) {
-        if (!window.electronAPI) return false;
-        return await window.electronAPI.database.delete('methodical_lectures', id);
-    }
+    // async deleteLecture(id) {
+    //     if (!window.electronAPI) return false;
+    //     return await window.electronAPI.database.delete('methodical_lectures', id);
+    // }
 
-    async updateLectureOrder(orderedIds) {
-        if (!window.electronAPI) return;
-        for (let i = 0; i < orderedIds.length; i++) {
-            await window.electronAPI.database.execute(
-                `UPDATE methodical_lectures SET sort_order = ? WHERE id = ?`,
-                [i, orderedIds[i]]
-            );
-        }
-    }
+    // async updateLectureOrder(orderedIds) {
+    //     if (!window.electronAPI) return;
+    //     for (let i = 0; i < orderedIds.length; i++) {
+    //         await window.electronAPI.database.execute(
+    //             `UPDATE methodical_lectures SET sort_order = ? WHERE id = ?`,
+    //             [i, orderedIds[i]]
+    //         );
+    //     }
+    // }
 
     // ========== План работы — таблицы ==========
     async getWorkPlans() {

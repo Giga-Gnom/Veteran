@@ -1,12 +1,10 @@
 import { useState } from "react";
 import styles from "./AdminMethodicalWindow.module.css";
 import AdminMethodicalWorkPlan from "./AdminMethodicalWorkPlan";
-import AdminMethodicalLectures from "./AdminMethodicalLectures";
 import AdminMethodicalSections from "./AdminMethodicalSections";
 
 const TABS = [
     { id: "plan",      label: "План работы" },
-    { id: "lectures",  label: "Лекторская группа" },
     { id: "methodical", label: "Методическое сопровождение" }
 ]
 
@@ -36,7 +34,6 @@ const AdminMethodicalWindow = () => {
 
             <div className={styles.container_content}>
                 {activeTab === "plan" && <AdminMethodicalWorkPlan />}
-                {activeTab === "lectures" && <AdminMethodicalLectures />}
                 {activeTab === "methodical" && <AdminMethodicalSections />}
             </div>
         </div>

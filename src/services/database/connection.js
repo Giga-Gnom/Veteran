@@ -237,17 +237,17 @@ class DatabaseService {
       )
     `);
 
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS methodical_lectures (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT NOT NULL,
-        file_path TEXT,
-        file_name TEXT,
-        external_url TEXT,
-        sort_order INTEGER DEFAULT 0,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-      )
-    `);
+    // this.db.exec(`
+    //   CREATE TABLE IF NOT EXISTS methodical_lectures (
+    //     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    //     title TEXT NOT NULL,
+    //     file_path TEXT,
+    //     file_name TEXT,
+    //     external_url TEXT,
+    //     sort_order INTEGER DEFAULT 0,
+    //     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    //   )
+    // `);
 
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS methodical_work_plans (
@@ -284,7 +284,8 @@ class DatabaseService {
         ('patriotic_education', 'Патриотическое воспитание молодежи',        2),
         ('org_planning',        'Организационно-плановая работа',            3),
         ('cultural_planning',   'Культурно-массовая работа',                 4),
-        ('info_analytical',     'Информационно-аналитическая работа',        5)
+        ('info_analytical',     'Информационно-аналитическая работа',        5),
+        ('lectures',            'Взаимодействие с лекторской группой',       6)
     `);
 
     this.db.exec(`
@@ -295,8 +296,8 @@ class DatabaseService {
     `);
 
     this.db.exec(`
-        UPDATE methodical_sections
-        SET title = 'Организационная работа'
+        UPDATE methodical_document_types
+        SET title = 'Пособия, памятки и лекционный материал'
         WHERE id=3;
       `);
 
