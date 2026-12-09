@@ -11,6 +11,9 @@ import methodicalService from "../../../../../../services/methodicalService";
 
 const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"];
 
+// Глобальное хранилище скролла (живёт всё время работы приложения)
+const globalScroll = { 0: 0, 1: 0, 2: 0 };
+
 const ActivityDocuments = () => {
     const { id } = useParams();
     
@@ -25,8 +28,32 @@ const ActivityDocuments = () => {
     const [imagePath, setImagePath] = useState(null);
     const [webviewUrl, setWebviewUrl] = useState(null);
 
-    // Ссылка на DOM-элемент тултипа
     const tooltipRef = useRef(null);
+    const columnRefs = useRef([]);
+
+    // Восстановление скролла после закрытия вьюера
+    useEffect(() => {
+        if (loading) return;
+        if (pdfPath || docxPath || imagePath || webviewUrl) return;
+
+        let attempts = 0;
+        const interval = setInterval(() => {
+            attempts++;
+            let done = true;
+
+            columnRefs.current.forEach((el, i) => {
+                if (!el) return;
+                if (globalScroll[i] > 0 && el.scrollTop !== globalScroll[i]) {
+                    el.scrollTop = globalScroll[i];
+                    if (el.scrollTop !== globalScroll[i]) done = false;
+                }
+            });
+
+            if (done || attempts > 30) clearInterval(interval);
+        }, 50);
+
+        return () => clearInterval(interval);
+    }, [loading, pdfPath, docxPath, imagePath, webviewUrl]);
 
     useEffect(() => {
         const loadData = async () => {
@@ -55,48 +82,35 @@ const ActivityDocuments = () => {
         if (id) loadData();
     }, [id]);
 
-    // Функция показа тултипа (без ре-рендера)
     const showTooltip = (e, text) => {
         const el = tooltipRef.current;
         if (!el) return;
 
-        // Сбрасываем прошлое состояние (если был перевёрнут)
         el.classList.remove(styles.tooltip_below);
-
-        // Ставим текст и временно прячем для точных замеров
         el.textContent = text;
         el.style.opacity = "0";
 
-        // Замеряем реальные размеры тултипа с текущим текстом
         const tw = el.offsetWidth;
         const th = el.offsetHeight;
         const cardRect = e.currentTarget.getBoundingClientRect();
-        const margin = 16; // отступ от края экрана
+        const margin = 16;
 
-        // ===== ГОРИЗОНТАЛЬ =====
-        // Центр карточки по X
         let x = cardRect.left + cardRect.width / 2;
-        // Не даем выйти за левый и правый край
         x = Math.max(tw / 2 + margin, Math.min(x, window.innerWidth - tw / 2 - margin));
         el.style.left = `${x}px`;
 
-        // ===== ВЕРТИКАЛЬ =====
-        // Хватает ли места сверху карточки?
         if (cardRect.top >= th + margin) {
-            // Сверху достаточно места — показываем над карточкой
             el.style.top = `${cardRect.top}px`;
             el.style.transform = "translate(-50%, -100%) scale(1)";
         } else {
-            // Сверху места нет — показываем ПОД карточкой
             el.style.top = `${cardRect.bottom}px`;
             el.style.transform = "translate(-50%, 0) scale(1)";
-            el.classList.add(styles.tooltip_below); // переворачиваем стрелочку
+            el.classList.add(styles.tooltip_below);
         }
 
         el.style.opacity = "1";
     };
 
-    // Функция скрытия
     const hideTooltip = () => {
         const el = tooltipRef.current;
         if (!el) return;
@@ -106,9 +120,7 @@ const ActivityDocuments = () => {
 
     const handleOpen = (doc) => {
         if (!doc.file_path) {
-            if (doc.external_url) {
-                setWebviewUrl(doc.external_url);
-            }
+            if (doc.external_url) setWebviewUrl(doc.external_url);
             return;
         }
 
@@ -125,13 +137,17 @@ const ActivityDocuments = () => {
         }
     };
 
-    const ActivityColumn = ({ title, typeId }) => {
+    const ActivityColumn = ({ title, typeId, columnIndex }) => {
         const items = documents.filter(d => d.doc_type_id === typeId);
 
         return (
             <div className={styles.contant_column}>
                 <div className={styles.column_title}>{title}</div>
-                <div className={styles.column_list}>
+                <div 
+                    className={styles.column_list}
+                    ref={el => { columnRefs.current[columnIndex] = el; }}
+                    onScroll={(e) => { globalScroll[columnIndex] = e.currentTarget.scrollTop; }}
+                >
                     {items.length === 0 ? (
                         <div className={styles.empty}>Документов нет</div>
                     ) : (
@@ -186,14 +202,17 @@ const ActivityDocuments = () => {
                             <ActivityColumn 
                                 title="Нормативно-правовые документы" 
                                 typeId={types.find(t => t.code === 'normative')?.id} 
+                                columnIndex={0}
                             />
                             <ActivityColumn 
                                 title="Методические рекомендации" 
                                 typeId={types.find(t => t.code === 'recommendations')?.id} 
+                                columnIndex={1}
                             />
                             <ActivityColumn 
-                                title="Пособия, памятки" 
+                                title="Пособия, памятки и лекционный материал" 
                                 typeId={types.find(t => t.code === 'manuals')?.id} 
+                                columnIndex={2}
                             />
                         </>
                     )}
@@ -206,7 +225,6 @@ const ActivityDocuments = () => {
                 </div>
             </div>
 
-            {/* Единственный DOM-элемент тултипа */}
             <div ref={tooltipRef} className={styles.global_tooltip}></div>
         </>
     );

@@ -2,7 +2,7 @@
     height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* Убираем скролл всей страницы, скролл будет только внутри */
+    overflow: hidden;
 }
 
 .container::before {
@@ -15,30 +15,28 @@
     filter: blur(0.6vh);
 }
 
-/* --- ШАПКА --- */
 .container_head {
     height: 15vh;
-    flex-shrink: 0; /* Запрещаем шапке сжиматься */
+    flex-shrink: 0;
     position: relative;
-    z-index: 10; /* Шапка всегда поверх скроллящегося контента */
+    z-index: 10;
 }
 
-/* --- КОНТЕЙНЕР С КАРТОЧКАМИ --- */
 .container_contant {
     display: flex;
     flex-direction: column;
     width: 100%;
-    align-items: center; /* Центрируем карточки по горизонтали */
+    align-items: center;
     margin: 0;
-    padding: 2vh 1vw 12vh 1vw; /* Нижний padding 12vh, чтобы кнопка "Назад" не перекрывала последнюю карточку */
+    padding: 2vh 1vw 12vh 1vw;
     
-    flex: 1; /* Контейнер занимает ВСЁ оставшееся пространство между шапкой и низом */
-    min-height: 0; /* КРИТИЧНО: разрешает контейнеру сжиматься и включать скролл */
-    overflow-y: auto; /* Включаем вертикальный скролл только для карточек */
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     z-index: 2;
 }
 
-/* Кастомный скроллбар (опционально, для красоты) */
+/* Красивый скроллбар */
 .container_contant::-webkit-scrollbar {
     width: 0.5vw;
 }
@@ -53,7 +51,6 @@
     background: rgba(66, 102, 145, 0.7);
 }
 
-/* --- КНОПКА НАЗАД --- */
 .container_button {
     position: fixed;
     left: 5vw;
@@ -61,10 +58,9 @@
     z-index: 10;
 }
 
-/* --- КАРТОЧКА --- */
 .column_card {
     width: 80vw;
-    min-height: 8vh; /* Заменили height на min-height, чтобы текст не обрезался, если его много */          
+    min-height: 8vh;
     padding: 1.5vh 4vw;
     border: 0.4vw solid rgba(66, 102, 145);
     border-radius: 3vh;
@@ -78,17 +74,15 @@
     box-sizing: border-box;
     transition: border-radius 0.3s ease, background 0.2s, transform 0.1s;
     margin-block: 1vh;
-    flex-shrink: 0; /* Запрещаем карточкам сжиматься во flex-колонке */
+    flex-shrink: 0;
 }
 
-/* Эффект при наведении (работает, только если в style передан cursor: pointer) */
 .column_card[style*="pointer"]:hover {
     background: rgba(255, 255, 255, 0.95);
     transform: translateY(-0.2vh);
     box-shadow: 0 0.5vh 1.5vw rgba(0, 0, 0, 0.1);
 }
 
-/* Стили для текста внутри карточек */
 .card_title {
     font-size: 1.6vw;
     font-weight: 600;
@@ -110,12 +104,11 @@
     max-width: 90%;
 }
 
-/* Сообщения о загрузке / ошибке */
 .status_message {
     width: 100%;
     text-align: center;
     font-size: 1.5vw;
-    color: #334155;
+    color: #334155; 
     margin-top: 5vh;
     font-weight: 500;
     z-index: 2;

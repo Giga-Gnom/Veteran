@@ -33,7 +33,7 @@ export const imgsarr = [
         arr: [i1, i2, i3]
     },
     {
-        id: 76,
+        id: 91,
         arr: [i11, i12]
     }
 ];

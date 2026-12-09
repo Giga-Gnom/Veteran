@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-import styles from "./ResultsPage.module.css"
+import styles from "./ResultsPage.module.css";
 import MyHat from "../../../../../Hat/MyHat";
 import BeforePageButton from "../../../../../UI/MyButtons/BeforePageButton";
 import PDFpage from "../about_MK/PDFpage";
@@ -10,6 +10,9 @@ import WebviewViewer from "./WebviewViewer";
 import methodicalService from "../../../../../../services/methodicalService";
 
 const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"];
+
+// Глобальное хранилище скролла (по ключу — id раздела, чтобы не путать разные разделы)
+const globalScroll = {};
 
 const ResultsPage = () => {
     const { id } = useParams(); 
@@ -24,11 +27,41 @@ const ResultsPage = () => {
     const [imagePath, setImagePath] = useState(null);
     const [webviewUrl, setWebviewUrl] = useState(null);
 
+    // === СКРОЛЛ ===
+    const scrollRef = useRef(null);
+
+    // Ключ для этого раздела — чтобы у каждого раздела был свой скролл
+    const scrollKey = `results_${id}`;
+
+    // Восстановление скролла после закрытия вьюера
+    useEffect(() => {
+        if (loading) return;
+        if (pdfPath || docxPath || imagePath || webviewUrl) return;
+
+        const targetScroll = globalScroll[scrollKey] || 0;
+        if (targetScroll === 0) return;
+
+        let attempts = 0;
+        const interval = setInterval(() => {
+            attempts++;
+            const el = scrollRef.current;
+            if (el) {
+                el.scrollTop = targetScroll;
+                if (Math.abs(el.scrollTop - targetScroll) < 2 || attempts > 30) {
+                    clearInterval(interval);
+                }
+            } else if (attempts > 30) {
+                clearInterval(interval);
+            }
+        }, 50);
+
+        return () => clearInterval(interval);
+    }, [loading, pdfPath, docxPath, imagePath, webviewUrl, scrollKey]);
+
     useEffect(() => {
         const loadData = async () => {
             try {
                 setLoading(true);
-                
                 const [resultsData, sectionsData] = await Promise.all([
                     methodicalService.getResultsBySection(id),
                     methodicalService.getSections()
@@ -40,7 +73,6 @@ const ResultsPage = () => {
                 if (currentSection) {
                     setSectionTitle(currentSection.title.toUpperCase());
                 }
-                
             } catch (err) {
                 console.error("Ошибка загрузки данных:", err);
                 setError("Не удалось загрузить данные");
@@ -49,17 +81,12 @@ const ResultsPage = () => {
             }
         };
 
-        if (id) {
-            loadData();
-        }
+        if (id) loadData();
     }, [id]);
 
-    // ========== Открытие на клиенте (только для чтения) ==========
     const handleOpen = (item) => {
         if (!item.file_path) {
-            if (item.external_url) {
-                setWebviewUrl(item.external_url);   // ← было window.open
-            }
+            if (item.external_url) setWebviewUrl(item.external_url);
             return;
         }
 
@@ -76,29 +103,22 @@ const ResultsPage = () => {
         }
     };
 
-    if (pdfPath) {
-        return <PDFpage path={pdfPath} onClose={() => setPdfPath(null)} />;
-    }
+    if (pdfPath) return <PDFpage path={pdfPath} onClose={() => setPdfPath(null)} />;
+    if (docxPath) return <DocxViewer filePath={docxPath} onClose={() => setDocxPath(null)} />;
+    if (imagePath) return <ImageViewer filePath={imagePath} onClose={() => setImagePath(null)} />;
+    if (webviewUrl) return <WebviewViewer url={webviewUrl} onClose={() => setWebviewUrl(null)} />;
 
-    if (docxPath) {
-        return <DocxViewer filePath={docxPath} onClose={() => setDocxPath(null)} />;
-    }
-
-    if (imagePath) {
-        return <ImageViewer filePath={imagePath} onClose={() => setImagePath(null)} />;
-    }
-
-    if (webviewUrl) {
-        return <WebviewViewer url={webviewUrl} onClose={() => setWebviewUrl(null)} />;
-    }
-
-    return(
+    return (
         <div className={styles.container}>
             <div className={styles.container_head}>
                 <MyHat heading={sectionTitle} />
             </div>
         
-            <div className={styles.container_contant}>
+            <div 
+                className={styles.container_contant}
+                ref={scrollRef}
+                onScroll={(e) => { globalScroll[scrollKey] = e.currentTarget.scrollTop; }}
+            >
                 {loading ? (
                     <div className={styles.status_message}>Загрузка...</div>
                 ) : error ? (
@@ -131,7 +151,7 @@ const ResultsPage = () => {
                 </Link>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default ResultsPage;

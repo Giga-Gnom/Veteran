@@ -27,14 +27,40 @@
     z-index: 2;
 }
 
+/* === КОЛОНКА: только заголовок + список, без overflow === */
 .contant_column{
-    flex:1;
+    flex: 1;
     margin-inline: 2vw;
-    overflow-y: auto;
     height: 85vh;
-    flex-direction: column;
     display: flex;
+    flex-direction: column;
     align-items: center;
+    /* overflow-y убран — скролл теперь на .column_list */
+}
+
+/* === СПИСОК КАРТОЧЕК: вот здесь скролл === */
+.column_list {
+    flex: 1;
+    min-height: 0;             /* КРИТИЧНО для работы скролла во flex-контейнере */
+    width: 100%;
+    overflow-y: auto;          /* скролл только у списка */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* отступ снизу, чтобы последняя карточка не прилипала к краю */
+    padding-bottom: 1vh;
+}
+
+/* Красивый скроллбар (опционально) */
+.column_list::-webkit-scrollbar {
+    width: 0.4vw;
+}
+.column_list::-webkit-scrollbar-thumb {
+    background: rgba(66, 102, 145, 0.5);
+    border-radius: 1vh;
+}
+.column_list::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .container_button{
@@ -62,6 +88,7 @@
     margin-block: 1vh;
     overflow: hidden;
     position: relative;
+    flex-shrink: 0; /* важно: карточки не сжимаются во flex-колонке */
 }
 
 .column_card:hover {
@@ -78,6 +105,15 @@
     margin-bottom: 1vh;
     padding-bottom: 0.6vh;
     border-bottom: 0.2vh solid rgba(66, 102, 145, 0.5);
+    flex-shrink: 0; /* заголовок не сжимается */
+    width: 100%;
+}
+
+.empty {
+    text-align: center;
+    padding: 3vh 1vw;
+    color: #9ca3af;
+    font-size: 1.1vw;
 }
 
 .status {
@@ -111,12 +147,12 @@
     text-overflow: ellipsis;
     max-width: 90%;
 }
+
 /* =========================================
    ГЛОБАЛЬНЫЙ ТУЛТИП
    ========================================= */
 .global_tooltip {
     position: fixed;
-    /* Базовое состояние — чуть уменьшен и невидим */
     transform: translate(-50%, -90%) scale(0.95);
     background: rgba(30, 41, 59, 0.95);
     color: #f8fafc;
@@ -125,29 +161,22 @@
     font-size: 1.1vw;
     font-weight: 500;
     z-index: 9999;
-    pointer-events: none; /* Не мешает скроллу и кликам */
-    
-    /* Ограничения ширины */
+    pointer-events: none;
     min-width: 10vw;
     max-width: 35vw;
-    
     text-align: center;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(4px);
-    
-    /* Перенос длинных слов */
     overflow-wrap: break-word;
     word-wrap: break-word;
     word-break: normal;
     white-space: pre-wrap;
-    
     opacity: 0;
     transition: opacity 0.15s ease, transform 0.15s ease;
     will-change: opacity, transform;
 }
 
-/* --- Стрелочка вниз (когда тултип НАД карточкой) --- */
 .global_tooltip::after {
     content: '';
     position: absolute;
@@ -159,7 +188,6 @@
     border-color: rgba(30, 41, 59, 0.95) transparent transparent transparent;
 }
 
-/* --- Стрелочка вверх (когда тултип ПОД карточкой) --- */
 .global_tooltip.tooltip_below::after {
     top: auto;
     bottom: 100%;
