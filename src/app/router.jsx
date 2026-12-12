@@ -60,6 +60,7 @@ import ActivityPartners from "../components/Windows/StructWindow/DependenceWindo
 import ResultsPage from "../components/Windows/StructWindow/DependenceWindows/Metodkabinet/about_MK/ResultsPage";
 import WorkPlansPage from "../components/Windows/StructWindow/DependenceWindows/Metodkabinet/about_MK/WorkPlansPage";
 import WorkPlanViewPage from "../components/Windows/StructWindow/DependenceWindows/Metodkabinet/about_MK/WorkPlanViewPage";
+import GroupResultsPage from "../components/Windows/StructWindow/DependenceWindows/Metodkabinet/about_MK/GroupResultsPage";
 
 
 
@@ -192,6 +193,10 @@ export const router = createBrowserRouter([
     {
         path: "/metodkabinet/activity/:id/results",
         element: <ResultsPage/>
+    },
+    {
+        path: "/metodkabinet/activity/:id/results/group/:groupId",
+        element: <GroupResultsPage />
     },
     {
         path: "/otdelinfo",

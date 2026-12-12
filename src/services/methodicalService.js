@@ -296,6 +296,51 @@ class MethodicalService {
             columns: this._safeParse(plan.columns, [])
         };
     }
+
+        // ========== Группы результатов ==========
+    async getResultGroups(sectionId) {
+        if (!window.electronAPI) return [];
+        return await window.electronAPI.database.execute(
+            `SELECT g.*, 
+                (SELECT COUNT(*) FROM methodical_results r WHERE r.group_id = g.id) AS items_count
+             FROM methodical_result_groups g 
+             WHERE g.section_id = ? 
+             ORDER BY g.sort_order ASC, g.id ASC`,
+            [sectionId]
+        );
+    }
+
+    async addResultGroup(data) {
+        if (!window.electronAPI) return null;
+        return await window.electronAPI.database.insert('methodical_result_groups', data);
+    }
+
+    async updateResultGroup(id, data) {
+        if (!window.electronAPI) return null;
+        const sets = Object.keys(data).map(k => `${k} = ?`).join(', ');
+        return await window.electronAPI.database.execute(
+            `UPDATE methodical_result_groups SET ${sets} WHERE id = ?`,
+            [...Object.values(data), id]
+        );
+    }
+
+    async deleteResultGroup(id) {
+        if (!window.electronAPI) return false;
+        // Благодаря ON DELETE SET NULL, результаты из удалённой группы станут "Без группы"
+        return await window.electronAPI.database.delete('methodical_result_groups', id);
+    }
+
+    async updateResultGroupOrder(orderedIds) {
+        if (!window.electronAPI) return;
+        for (let i = 0; i < orderedIds.length; i++) {
+            await window.electronAPI.database.execute(
+                `UPDATE methodical_result_groups SET sort_order = ? WHERE id = ?`,
+                [i, orderedIds[i]]
+            );
+        }
+    }
 }
 
 export default new MethodicalService();
+
+

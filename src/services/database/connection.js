@@ -272,6 +272,29 @@ class DatabaseService {
       )
     `);
 
+        // Таблица для групп результатов
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS methodical_result_groups (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        section_id INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        sort_order INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (section_id) REFERENCES methodical_sections(id) ON DELETE CASCADE
+      )
+    `);
+
+    // Безопасная миграция: добавляем group_id, если её ещё нет
+    try {
+      const tableInfo = this.db.prepare("PRAGMA table_info(methodical_results)").all();
+      if (!tableInfo.some(col => col.name === 'group_id')) {
+        this.db.exec(`ALTER TABLE methodical_results ADD COLUMN group_id INTEGER REFERENCES methodical_result_groups(id) ON DELETE SET NULL`);
+        console.log('✅ Добавлена колонка group_id в methodical_results');
+      }
+    } catch (e) {
+      console.error('Ошибка миграции group_id:', e);
+    }
+
     this.db.exec(`CREATE INDEX IF NOT EXISTS idx_mp_docs_section ON methodical_documents(section_id)`);
     this.db.exec(`CREATE INDEX IF NOT EXISTS idx_mp_partners_section ON methodical_partners(section_id)`);
     this.db.exec(`CREATE INDEX IF NOT EXISTS idx_mp_results_section ON methodical_results(section_id)`);
@@ -297,9 +320,15 @@ class DatabaseService {
 
     this.db.exec(`
         UPDATE methodical_document_types
-        SET title = 'Пособия, памятки и лекционный материал'
+        SET title = 'Пособия, памятки и другие материалы'
         WHERE id=3;
       `);
+
+    this.db.exec(`
+      UPDATE methodical_sections
+      SET title = 'Информационная работа'
+      WHERE id=5;
+      `)
 
     console.log('✅ Таблицы созданы успешно');
   }

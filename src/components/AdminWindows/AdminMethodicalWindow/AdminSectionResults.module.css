@@ -203,3 +203,31 @@
   cursor: not-allowed;
   background-color: #e2e8f0;
 }
+
+/* Маленькие стрелки для перемещения групп */
+.sort_btn_small {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.3vw;
+    width: 2vw;
+    height: 2vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8vw;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+.sort_btn_small:hover:not(:disabled) {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.sort_btn_small:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: #f8fafc;
+}
